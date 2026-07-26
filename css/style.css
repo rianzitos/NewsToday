@@ -1,0 +1,1651 @@
+/* Azul Principal	#2563EB	Botões, links, destaques
+Azul Escuro	#1D4ED8	Hover, elementos importantes
+Azul Claro	#60A5FA	Detalhes, ícones, indicadores
+Branco	#FFFFFF	Fundo principal
+Cinza Muito Claro	#F8FAFC	Cards e seções
+Cinza Claro	#E5E7EB	Bordas
+Cinza Médio	#6B7280	Textos secundários
+Preto Suave	#111827	Títulos e textos principais */
+
+
+* {
+    padding: 0;
+    margin: 0;
+    font-family: sans-serif;
+}
+
+html,
+body {
+    min-height: 100vh;
+}
+
+/* ADICIONAR isso: */
+main,
+footer {
+    opacity: 0;
+    filter: blur(5px);
+    transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+main.fade-in,
+footer.fade-in {
+    opacity: 1;
+    filter: blur(0);
+}
+
+main.fade-out,
+footer.fade-out {
+    opacity: 0;
+    filter: blur(5px);
+}
+
+/* HEADER */
+
+.sobHeader {
+    background-color: rgb(0, 106, 255);
+    height: 7vh;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sobHeader h5 {
+    margin-left: 3%;
+    cursor: pointer;
+}
+
+.redesHeader {
+    display: flex;
+    margin-right: 5%;
+    font-size: 1.4rem;
+    gap: 1.8rem;
+}
+
+.redesHeader i {
+    cursor: pointer;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 14vh;
+}
+
+
+.logo {
+    width: 17rem;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    margin-left: 3%;
+}
+
+
+.menu a {
+    margin-right: 1.8rem;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.5s ease;
+}
+
+
+.menu a:hover {
+    color: rgb(0, 106, 255);
+    text-decoration: none;
+    transition: 0.5s ease;
+}
+
+.containerContato {
+    border-radius: 40px;
+    border: none;
+    margin-right: 5%;
+    cursor: pointer;
+    transition: 0.5s ease;
+    width: 9%;
+    background-color: rgb(0, 106, 255);
+    color: white;
+    padding: 0.9%;
+}
+
+.containerContato:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.5s ease;
+}
+
+.contato {
+    font-size: 1rem;
+    color: white;
+}
+
+.barraPesquisa {
+    /* border: 2px solid grey; */
+    border-radius: 30px;
+    width: 36vw;
+    padding: 0.9%;
+    font-size: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(235, 233, 233);
+    cursor: text;
+}
+
+.barraPesquisa h3 {
+    margin-left: 2%;
+    font-weight: lighter;
+    color: #394050
+}
+
+.lupa {
+    font-size: 1.2rem;
+    margin-right: 2%;
+    color: #394050;
+}
+
+.lupaMob {
+    display: none;
+    font-size: 1.2rem;
+    margin-right: 2%;
+    color: #292c33;
+}
+
+/* Esconde o checkbox */
+.menuToggle {
+    display: none;
+}
+
+/* Hambúrguer — só aparece no mobile */
+.hamburguer {
+    display: none;
+}
+
+/*  Conteúdo  */
+
+main {
+    height: 160vh;
+    background-color: #f0f2f5;
+    /* margin-top: 2%; */
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+
+    grid-template-areas:
+        "destaque aside1"
+        "destaque aside2"
+        "destaque aside3";
+    padding: 1%;
+}
+
+.containerHero {
+    grid-area: destaque;
+}
+
+
+.containerAside {
+    display: flex;
+    height: 23.6vh;
+
+    border-top-left-radius: 20px;
+    border-end-start-radius: 20px;
+
+}
+
+.aside1 {
+    grid-area: aside1;
+    background-color: #ffffff;
+    border-top-left-radius: 20px;
+    border-end-start-radius: 20px;
+}
+
+.asideInfo {
+    margin-top: 7%;
+    font-weight: bold;
+    color: #6B7280;
+}
+
+.infoAside {
+    margin-left: 2%;
+}
+
+.infoAside h2 {
+    font-size: 1.4rem;
+    width: 95%;
+    margin-top: 3%;
+}
+
+.infoAside h3 {
+    color: rgb(0, 106, 255);
+    margin-top: 1%;
+}
+
+.info1 {
+    margin-top: 4%;
+}
+
+.info2 {
+    margin-top: 15%;
+}
+
+
+.info3 {
+    margin-top: 5%;
+}
+
+.imagemAside img {
+    height: 23.6vh;
+    width: 14vw;
+
+    border-top-left-radius: 20px;
+    border-end-start-radius: 20px;
+}
+
+.aside2 {
+    grid-area: aside2;
+    background-color: #ffffff;
+    border-top-left-radius: 20px;
+    border-end-start-radius: 20px;
+}
+
+
+.aside3 {
+    grid-area: aside3;
+    background-color: #ffffff;
+    border-top-left-radius: 20px;
+    border-end-start-radius: 20px;
+}
+
+.containerHero {
+    margin-left: 10%;
+    height: 75vh;
+    display: flex;
+    align-items: start;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    /* importante para cortar o zoom */
+}
+
+.containerHero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.4),
+            rgba(0, 0, 0, 0.7)),
+        url("../img/113366173-corinthians-dutch-forward-10-memphis-depay-celebrates-with-corinthians-forward-09-yuri.avif");
+
+    background-size: cover;
+    background-position: center;
+
+    transition: transform 0.5s ease;
+    z-index: 0;
+}
+
+.containerHero a {
+    text-decoration: none;
+    color: white;
+}
+
+.containerHero:hover::before {
+    transform: scale(1.08);
+}
+
+.conteudoHero {
+    position: relative;
+    z-index: 1;
+}
+
+
+.conteudoHero {
+    margin-top: 5rem;
+    margin-left: 3rem;
+}
+
+.conteudoHero h1 {
+    width: 63%;
+}
+
+.conteudoHero h5 {
+    background-color: rgb(0, 106, 255);
+    border-radius: 10px;
+    width: 7%;
+    padding: 1%;
+    margin-bottom: 1%;
+    /* margin-left: 2rem; */
+}
+
+.conteudoHero p {
+    width: 60%;
+    margin-top: 2rem;
+    font-size: 1.2rem;
+}
+
+.conteudoInfo {
+    margin-top: 9rem;
+    font-weight: bold;
+}
+
+/*  Destaques */
+
+/* Destaques */
+.destaques {
+    display: grid;
+    grid-template-columns: 1fr 18.75rem;
+    grid-template-rows: auto auto auto;
+    gap: 0 1.5rem;
+    grid-template-areas:
+        "header lidos"
+        "cards  lidos"
+        "banner lidos";
+    padding: 1.5rem;
+    background: #f0f2f5;
+    width: auto;
+    /* deixa o grid respeitar o fluxo normal */
+    margin: 0 5.8rem;
+    /* margem simétrica dos dois lados */
+}
+
+.containerDestaques {
+    grid-area: header;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 1.2rem;
+}
+
+/* Cards de notícias */
+.containerCards {
+    grid-area: cards;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.cardDestaque {
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.cardDestaque img {
+    width: 100%;
+    height: 10rem;
+    object-fit: cover;
+    display: block;
+}
+
+.cardDestaque .cardBody {
+    padding: 0.75rem 0.875rem 0.875rem;
+}
+
+.cardDestaque .cardCategoria {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: rgb(0, 106, 255);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+}
+
+.cardDestaque .cardTitulo {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.4;
+    margin-bottom: 0.625rem;
+}
+
+.cardDestaque .cardInfo {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    font-weight: bold;
+}
+
+/* Banner de e-mail */
+.containerBanner {
+    grid-area: banner;
+    background: rgb(0, 106, 255);
+    border-radius: 0.675rem;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.containerBanner i {
+    font-size: 2rem;
+    color: white;
+}
+
+.bannerTexto h3 {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: white;
+}
+
+.bannerTexto p {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 0.125rem;
+}
+
+.bannerInput {
+    flex: 1;
+    padding: 9px 14px;
+    border-radius: 6px;
+    border: none;
+    font-size: 13px;
+    color: #6b7280;
+    outline: none;
+}
+
+.bannerBtn {
+    background: #1D4ED8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.3s ease;
+}
+
+.bannerBtn:hover {
+    background: #1e40af;
+}
+
+.botoes {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.botoes button {
+    gap: 5%;
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    border: none;
+    font-weight: bold;
+    transition: 0.5s ease;
+    cursor: pointer;
+}
+
+.botoes button:hover {
+    transition: 0.5s ease;
+    background-color: rgb(0, 106, 255);
+    color: white;
+}
+
+/* Mais lidas */
+.containerLidos {
+    grid-area: lidos;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    align-self: start;
+}
+
+.containerLidos h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 16px;
+}
+
+.lidoItem {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.lidoItem:last-of-type {
+    border-bottom: none;
+}
+
+.lidoNum {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgb(0, 106, 255);
+    min-width: 28px;
+}
+
+.lidoInfo h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.4;
+}
+
+.lidoInfo span {
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+.verMais {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgb(0, 106, 255);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* Footer */
+
+.rodape {
+    background-color: rgb(0, 106, 255);
+    height: 10vh;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    align-items: center;
+}
+
+.rodape h6 {
+    font-size: 0.8rem;
+    margin-left: 5%;
+}
+
+.sobreFooter {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-left: 18%;
+}
+
+.sobreFooter span {
+    cursor: pointer;
+    position: relative;
+    cursor: pointer;
+}
+
+.redesFooter {
+    display: flex;
+    margin-right: 5%;
+    font-size: 1.4rem;
+    gap: 1.8rem;
+}
+
+.redesFooter i {
+    cursor: pointer;
+}
+
+.sobreFooter span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+
+    width: 0;
+    height: 2px;
+    background-color: white;
+
+    transition: width 0.3s ease;
+}
+
+.sobreFooter span:hover::after {
+    width: 100%;
+}
+
+/* ========================
+   Página do Corinthians
+========================= */
+
+.bodyCor {
+    background-color: #f9fafc;
+    padding: 2% 7%;
+    height: auto;
+}
+
+.tituloNoticia {
+    font-size: 1rem;
+    width: 100%;
+}
+
+.tituloNoticia span {
+    color: rgb(0, 106, 255);
+}
+
+.tituloNoticia h6 {
+    display: flex;
+    gap: 0.7%;
+    flex-wrap: wrap;          /* evita overflow em telas pequenas */
+}
+
+.tituloNoticia h5 {
+    background-color: rgb(0, 106, 255);
+    border-radius: 20px;
+    width: auto;              /* era 7% fixo — ruim no mobile */
+    display: inline-block;
+    padding: 0.4% 1.2%;
+    margin-bottom: 1%;
+    margin-top: 1%;
+    color: white;
+    text-align: center;
+}
+
+.titulo {
+    width: 100%;              /* era 70% — ocupava pouco no mobile */
+}
+
+.titulo h1 {
+    font-size: 2.2rem;
+}
+
+.titulo h4 {
+    margin-top: 3%;
+    font-size: 1.1rem;
+    color: #7a7b7d;
+}
+
+.titulo p {
+    margin-top: 4%;
+    font-size: 1rem;
+    color: #393939;
+}
+
+.imagemNoticia {
+    margin-top: 3%;
+}
+
+.imagemNoticia img {
+    width: 100%;              /* era 55vw fixo */
+    max-width: 860px;
+    height: auto;             /* era 70vh fixo */
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+}
+
+.descNoticia {
+    width: 100%;              /* era 85% fixo */
+    margin-top: 2%;
+}
+
+/* ========================
+   ASIDE DA NOTÍCIA
+========================= */
+
+.noticiaLayout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* ---- Compartilhar ---- */
+.asideCompartilhar {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.asideCompartilhar h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+.shareIcons {
+    display: flex;
+    gap: 10px;
+}
+
+.shareBtn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.shareBtn:hover {
+    transform: scale(1.1);
+    opacity: 0.9;
+}
+
+.shareFb  { background: #1877F2; color: #fff; }
+.shareTw  { background: #000;    color: #fff; }
+.shareWa  { background: #25D366; color: #fff; }
+.shareLink {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+}
+
+/* ---- Leia também ---- */
+.asideLeiaTambem {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    width: 100%;          /* era 120% — vazava para fora */
+    height: auto;         /* era 95vh — fixo demais */
+}
+
+.asideLeiaTambem h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+.leiaCard {
+    display: flex;
+    gap: 10px;
+    height: auto;         /* era 20vh — travava em telas pequenas */
+    min-height: 90px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f3f4f6;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.leiaCard:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.leiaCard:hover { opacity: 0.8; }
+.leiaCard:hover .leiaTitulo { color: rgb(0, 106, 255); }
+
+.leiaCard img {
+    width: 90px;
+    height: 90px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #e5e7eb;
+}
+
+.leiaInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+}
+
+.leiaCat {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgb(0, 106, 255);
+    text-transform: uppercase;
+}
+
+.leiaTitulo {
+    font-size: 0.875rem;
+    width: 100%;          /* era 110% — vazava */
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.4;
+    transition: color 0.2s;
+}
+
+.leiaTempo {
+    margin-top: auto;     /* era margin-top: 13% — inconsistente */
+    font-size: 0.75rem;
+    color: #9ca3af;
+}
+
+/* ========================
+   RESPONSIVIDADE — NOTÍCIA
+========================= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .bodyCor {
+        padding: 2% 4%;
+    }
+
+    .noticiaLayout {
+        grid-template-columns: 1fr 300px;
+        gap: 1.5rem;
+    }
+
+    .titulo h1 {
+        font-size: 1.8rem;
+    }
+
+    .titulo h4 {
+        font-size: 1rem;
+    }
+
+    .leiaCard img {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .bodyCor {
+        padding: 1rem;
+    }
+
+    .noticiaLayout {
+        grid-template-columns: 1fr;   /* aside vai para baixo */
+        gap: 1.5rem;
+    }
+
+    .noticiaAside {
+        width: 100%;
+    }
+
+    .titulo h1 {
+        font-size: 1.4rem;
+    }
+
+    .titulo h4 {
+        font-size: 0.95rem;
+    }
+
+    .titulo p {
+        font-size: 0.85rem;
+    }
+
+    .tituloNoticia h5 {
+        font-size: 0.8rem;
+        padding: 0.3rem 0.8rem;
+    }
+
+    .descNoticia p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    /* Cards do "leia também" ficam menores */
+    .leiaCard img {
+        width: 12rem;
+        height: 7rem;
+    }
+
+    .leiaTitulo {
+        font-size: 1.1rem;
+        width: 85%;
+    }
+}
+
+/* Mobile pequeno */
+@media (max-width: 480px) {
+    .titulo h1 {
+        font-size: 1.2rem;
+    }
+
+    .imagemNoticia img {
+        border-radius: 12px;
+    }
+
+    .leiaCard img {
+        width: 7rem;
+    }
+
+    .leiaTitulo {
+        font-size: 0.78rem;
+        width: 85%;
+    }
+
+    .leiaTempo {
+        font-size: 0.68rem;
+    }
+}
+
+/* Responsivo: aside vai para baixo do artigo no mobile */
+@media (max-width: 768px) {
+    .noticiaLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .noticiaAside {
+        width: 100%;
+    }
+
+    .titulo {
+        width: 100%;
+    }
+
+    .imagemNoticia img {
+        width: 100%;
+    }
+
+    .descNoticia {
+        width: 100%;
+    }
+}
+
+/* =====================
+   RESPONSIVIDADE
+   ===================== */
+
+/* ---------- TABLET (até 1024px) ---------- */
+@media (max-width: 1024px) {
+
+    * {
+        overflow-x: hidden;
+    }
+
+    main {
+        height: 148vh;
+        overflow: hidden;
+    }
+
+    /*  Sob Header */
+    .sobHeader h5 {
+        font-size: 1.2rem;
+    }
+
+    .redesHeader i {
+        font-size: 2rem;
+    }
+
+    /* Header */
+
+    .header {
+        height: 10vh;
+        overflow: hidden;
+    }
+
+    .logo {
+        width: 18rem;
+    }
+
+    .barraPesquisa {
+        display: none;
+    }
+
+    .lupaMob {
+        display: block;
+        font-size: 1.5rem;
+        margin-right: 2%;
+        color: #060606;
+    }
+
+    .containerContato {
+        width: 15%;
+        padding: 1.2%;
+        margin-right: 2%;
+    }
+
+    .menu a {
+        font-size: 1.2rem;
+    }
+
+    /* Aside */
+
+    .containerAside .infoAside h2 {
+        font-size: 1.3rem;
+    }
+
+    .containerAside .infoAside h3 {
+        font-size: 1.3rem;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: auto auto;
+        grid-template-areas:
+            "destaque destaque destaque"
+            "aside1   aside2   aside3";
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .containerHero {
+        grid-area: destaque;
+        margin-left: 0;
+        height: 55vh;
+    }
+
+    .conteudoHero h5 {
+        font-size: 1.5rem;
+        width: 11vw;
+    }
+
+    .conteudoHero h1 {
+        font-size: 2.5rem;
+    }
+
+    .conteudoHero p {
+        font-size: 1.5rem;
+    }
+
+    .conteudoInfo {
+        margin-top: 15vh;
+        font-size: 1.3rem;
+    }
+
+    .aside1 {
+        grid-area: aside1;
+    }
+
+    .aside2 {
+        grid-area: aside2;
+    }
+
+    .aside3 {
+        grid-area: aside3;
+    }
+
+    .containerAside {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .imagemAside img {
+        width: 100%;
+        height: 10rem;
+        object-fit: cover;
+        border-radius: 12px 12px 0 0;
+        border-end-start-radius: 0;
+    }
+
+    .infoAside {
+        margin-left: 0;
+        padding: 0.6rem;
+    }
+
+    .infoAside h2 {
+        font-size: 0.95rem;
+        margin-top: 0.3rem;
+    }
+
+    .info1,
+    .info2,
+    .info3 {
+        margin-top: 0.5rem;
+    }
+
+    /* Asides — 3 em linha abaixo do hero */
+    .aside1,
+    .aside2,
+    .aside3 {
+        grid-area: unset;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        grid-template-areas:
+            "destaque"
+            "asides";
+    }
+
+    /* Cria uma linha com os 3 asides usando flexbox no pai */
+    .containerAside {
+        height: auto;
+    }
+
+    .imagemAside img {
+        width: 12rem;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Agrupa os 3 asides em linha — via redefinição do grid do hero */
+    .hero {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .containerHero {
+        width: 100%;
+    }
+
+    /* Wrapper dos asides em linha */
+    .aside1,
+    .aside2,
+    .aside3 {
+        flex: 1;
+    }
+
+    /* Reagrupa os 3 em row usando um truque de flex no pai */
+    .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: auto auto;
+        grid-template-areas:
+            "destaque destaque destaque"
+            "aside1   aside2   aside3";
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .containerHero {
+        grid-area: destaque;
+        margin-left: 0;
+        height: 55vh;
+    }
+
+    .aside1 {
+        grid-area: aside1;
+    }
+
+    .aside2 {
+        grid-area: aside2;
+    }
+
+    .aside3 {
+        grid-area: aside3;
+    }
+
+    .containerAside {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .imagemAside img {
+        width: 100%;
+        height: 10rem;
+        border-radius: 12px 12px 0 0;
+        border-end-start-radius: 0;
+        border-top-left-radius: 12px;
+    }
+
+    .infoAside {
+        margin-left: 0;
+        padding: 0.6rem;
+    }
+
+    .infoAside h2 {
+        font-size: 0.95rem;
+        margin-top: 0.3rem;
+    }
+
+    .info1,
+    .info2,
+    .info3 {
+        margin-top: 0.5rem;
+    }
+
+    /*  Destaque */
+
+    .destaques {
+        margin: 0 1rem;
+        grid-template-columns: 1fr 16rem;
+    }
+
+    .containerCards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .botoes {
+        gap: 0.6rem;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .containerDestaques h2 {
+        font-size: 2rem;
+    }
+
+    .containerDestaques button {
+        font-size: 1.1rem;
+        text-align: center;
+    }
+
+    .cardTitulo {
+        font-size: 2rem;
+    }
+
+
+    .destaques {
+        grid-template-areas:
+            "header lidos"
+            "cards  lidos"
+            "banner banner";
+    }
+
+    .containerLidos {
+        align-self: stretch;
+    }
+
+    .bannerTexto h3 {
+        font-size: 1.2rem;
+    }
+
+    .bannerTexto p {
+        font-size: 1rem;
+    }
+
+    .bannerInput {
+        font-size: 1rem;
+    }
+
+    .bannerBtn {
+        font-size: 1.2rem;
+    }
+
+    .containerLidos h2 {
+        font-size: 1.2rem;
+    }
+
+    .lidoItem {
+        height: 10vh;
+    }
+
+    /* Footer */
+
+    .rodape {
+        height: auto;
+        padding: 1.5rem 2rem;
+    }
+
+    .rodape h6 {
+        font-size: 1.3rem;
+        width: 28%;
+        margin-left: 1%;
+    }
+
+    .sobreFooter {
+        font-size: 1.2rem;
+        margin-left: 0;
+        gap: 2rem;
+        justify-content: center;
+        flex-wrap: nowrap;
+    }
+
+    .redesFooter {
+        margin-right: 0;
+        gap: 0.7rem;
+        display: none;
+    }
+
+    .lidoInfo h3 {
+        font-size: 1.1rem;
+    }
+
+    .lidoInfo span {
+        font-size: 1rem;
+    }
+
+    .verMais {
+        font-size: 1rem;
+    }
+}
+
+/* ---------- MOBILE (até 768px) ---------- */
+@media (max-width: 768px) {
+
+    main {
+        height: auto;
+    }
+
+    /* Sobre-header */
+    .sobHeader {
+        height: auto;
+        padding: 0.5rem 1rem;
+    }
+
+    .sobHeader h5 {
+        font-size: 1rem;
+        width: 80%;
+    }
+
+    .redesHeader {
+        font-size: 1rem;
+        gap: 0.8rem;
+        margin-right: 2%;
+    }
+
+    .redesHeader i {
+        font-size: 1.1rem;
+    }
+
+    /* Header */
+    .header {
+        height: auto;
+        padding: 0.8rem 1rem;
+        position: relative;
+    }
+
+    .logo {
+        width: 12rem;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .barraPesquisa {
+        display: none;
+    }
+
+    .lupaMob {
+        display: block;
+        font-size: 1.3rem;
+        margin-right: 0;
+    }
+
+    .containerContato {
+        width: auto;
+        padding: 0.5rem 0.6rem;
+        border-radius: 50%;
+        margin-right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .containerContato h3 {
+        display: none;
+    }
+
+    .containerContato::after {
+        content: "\F5B4";
+        font-family: "bootstrap-icons";
+        font-size: 1rem;
+        color: white;
+    }
+
+    /* Menu de navegação — linha abaixo do header */
+    .menu {
+        display: flex;
+        justify-content: space-around;
+        width: 100%;
+        padding: 0.6rem 1rem;
+        border-bottom: 1px solid #E5E7EB;
+        margin-left: 2rem;
+        background: white;
+        margin-top: 8vh;
+    }
+
+    .menu a {
+        font-size: 0.85rem;
+        margin-right: 0;
+        color: #6B7280;
+        font-weight: 600;
+    }
+
+    .butPesquisa {
+        position: absolute;
+    }
+
+    /* Hero — só o destaque principal */
+    .hero {
+        display: block;
+        padding: 0.8rem;
+    }
+
+    .containerAside {
+        display: none;
+    }
+
+    .containerHero {
+        width: 100%;
+        height: 52vw;
+        min-height: 260px;
+        margin-left: 0;
+        border-radius: 16px;
+    }
+
+    .conteudoHero {
+        margin-top: 1.5rem;
+        margin-left: 1.2rem;
+    }
+
+    .conteudoHero h5 {
+        width: auto;
+        display: inline-block;
+        font-size: 0.75rem;
+        padding: 4px 10px;
+    }
+
+    .conteudoHero h1 {
+        font-size: 1.2rem;
+        width: 90%;
+        margin-top: 0.4rem;
+    }
+
+    .conteudoHero p {
+        font-size: 0.85rem;
+        width: 88%;
+        margin-top: 0.6rem;
+    }
+
+    .conteudoInfo {
+        margin-top: 1.5rem;
+        font-size: 0.8rem;
+    }
+
+    /* Destaques */
+    .destaques {
+        margin: 0;
+        padding: 1rem;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "cards"
+            "banner"
+            "lidos";
+        gap: 0;
+    }
+
+    .containerDestaques h2 {
+        font-size: 1.3rem;
+        font-weight: 800;
+    }
+
+    .botoes {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 0.5rem;
+        padding-bottom: 0.3rem;
+        scrollbar-width: none;
+        justify-content: flex-start;
+    }
+
+    .botoes::-webkit-scrollbar {
+        display: none;
+    }
+
+    .botoes button {
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: 0.82rem;
+        padding: 0.4rem 0.9rem;
+    }
+
+    /* Cards em lista */
+    .containerCards {
+        grid-template-columns: 1fr;
+        gap: 0;
+        border-top: 1px solid #E5E7EB;
+        margin-top: 0.8rem;
+    }
+
+    .cardDestaque {
+        display: flex;
+        flex-direction: row;
+        border-radius: 0;
+        border-bottom: 1px solid #E5E7EB;
+        background: white;
+        padding: 0.8rem 0;
+        gap: 0.8rem;
+    }
+
+    .cardDestaque img {
+        width: 36vw;
+        max-width: 150px;
+        height: 95px;
+        object-fit: cover;
+        border-radius: 10px;
+        flex-shrink: 0;
+    }
+
+    .cardDestaque .cardBody {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        flex: 1;
+    }
+
+    .cardDestaque .cardCategoria {
+        font-size: 0.7rem;
+    }
+
+    .cardTitulo {
+        font-size: 0.88rem;
+        margin-bottom: 4px;
+    }
+
+    .cardDestaque .cardInfo {
+        font-size: 0.75rem;
+    }
+
+    /* Banner */
+    .containerBanner {
+        border-radius: 12px;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+        padding: 1rem;
+        gap: 0.6rem;
+    }
+
+    .bannerTexto h3 {
+        font-size: 0.9rem;
+    }
+
+    .bannerTexto p {
+        font-size: 0.75rem;
+    }
+
+    .bannerInput {
+        width: 92%;
+        flex: none;
+        border-radius: 8px;
+        padding: 10px 14px;
+        border: 1px solid #E5E7EB;
+        font-size: 0.9rem;
+    }
+
+    .bannerBtn {
+        flex: 1;
+        text-align: center;
+        border-radius: 8px;
+        font-size: 0.9rem;
+    }
+
+    /* Mais lidas */
+    .containerLidos {
+        margin-top: 1rem;
+        align-self: auto;
+        border-radius: 10px;
+    }
+
+    .containerLidos h2 {
+        font-size: 1.1rem;
+    }
+
+    .lidoItem {
+        height: auto;
+        padding: 10px 0;
+    }
+
+    .lidoNum {
+        font-size: 1.1rem;
+    }
+
+    .lidoInfo h3 {
+        font-size: 0.88rem;
+    }
+
+    .lidoInfo span {
+        font-size: 0.75rem;
+    }
+
+    .verMais {
+        font-size: 0.85rem;
+    }
+
+    /* Footer */
+    .rodape {
+        flex-direction: column;
+        height: auto;
+        padding: 1.2rem 1rem;
+        gap: 0.8rem;
+        text-align: center;
+    }
+
+    .rodape h6 {
+        font-size: 0.8rem;
+        margin-left: 0;
+        width: auto;
+    }
+
+    .sobreFooter {
+        margin-left: 0;
+        font-size: 0.8rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.8rem;
+    }
+
+    .redesFooter {
+        display: flex;
+        margin-right: 0;
+        font-size: 1.2rem;
+        gap: 1.2rem;
+    }
+
+}
+
+/* ---------- MOBILE PEQUENO (até 480px) ---------- */
+@media (max-width: 480px) {
+
+    .sobHeader h5 {
+        font-size: 0.62rem;
+        max-width: 70%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .redesHeader {
+        font-size: 0.9rem;
+        gap: 0.6rem;
+    }
+
+    .conteudoHero h1 {
+        font-size: 1rem;
+    }
+
+    .cardDestaque img {
+        width: 32vw;
+        height: 85px;
+    }
+
+    .sobreFooter {
+        gap: 0.6rem;
+        font-size: 0.72rem;
+    }
+}

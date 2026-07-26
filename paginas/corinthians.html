@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NewsToday</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="shortcut icon" href="/img/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <div class="page-transition"></div>
+
+    <section class="sobHeader">
+        <h5>Últimas notícias: Nova tecnologia promete revolucionar o mercado <i class="bi bi-chevron-right"></i></h5>
+
+        <div class="redesHeader">
+            <i class="bi bi-facebook"></i>
+            <i class="bi bi-twitter-x"></i>
+            <i class="bi bi-instagram"></i>
+            <i class="bi bi-linkedin"></i>
+        </div>
+    </section>
+
+    <header class="header">
+        <img class="logo" src="/img/logo.png" alt="Logo principal da empresa">
+        <div class="barraPesquisa">
+            <h3>Buscar notícias, assuntos...</h3>
+            <i class="bi bi-search lupa"></i>
+        </div>
+        <nav class="menu">
+            <a href="/index.html">Início</a>
+            <a href="#">Tecnologia</a>
+            <a href="#">Esportes</a>
+            <a href="#">Economia</a>
+        </nav>
+        <div class="butPesquisa">
+            <i class="bi bi-search lupaMob"></i>
+        </div>
+        <button class="containerContato">
+            <h3>Contato <i class="contato bi bi-telephone-fill"></i></h3>
+        </button>
+    </header>
+
+    <main class="bodyCor">
+        <div class="noticiaLayout">
+
+            <article class="tituloNoticia">
+                <h6><span>Início</span> > <span>Esportes</span>> Corinthians é campeão da Copa do Brasil 2025</h6>
+                <h5>Esportes</h5>
+                <div class="titulo">
+                    <h1>Em pleno Maracanã, Corinthians vence o Vasco da Gama por 2x1 e conquista o tetra da Copa do
+                        Brasil.</h1>
+                    <h4>Após 8 anos de jejum de um título nacional, o Corinthians comandado por Dorival Jr é campeão da
+                        Copa do Brasil de 2025, com gols de Yuri Alberto e Memphis Depay, junto de uma jogadaça de Breno
+                        Bidon.</h4>
+                    <p>Por <span>Rian Rafael </span>| <i class="bi bi-calendar"></i> 21 de Dezembro de 2025 às 20:00</p>
+                </div>
+                <div class="imagemNoticia">
+                    <img src="/img/corinthiansTrofeu.jpg" alt="Corinthians com a taça da CDB 2025">
+                </div>
+                <div class="descNoticia">
+                    <p>O Sport Club Corinthians Paulista escreveu mais um capítulo histórico em sua trajetória ao conquistar
+                    a Copa do Brasil 2025. Em uma final emocionante e marcada por muita intensidade, o Timão mostrou sua
+                    força dentro de campo e contou com o talento de seus principais jogadores para garantir mais um
+                    título nacional diante de sua torcida.</p>
+                    <p><br>Os gols da conquista foram marcados por Yuri Alberto e Memphis Depay, dupla que foi decisiva ao
+                    longo da campanha e brilhou no momento mais importante da temporada. Com raça, organização e
+                    eficiência, o Corinthians confirmou sua grande fase e celebrou uma conquista que ficará marcada na
+                    memória da Fiel Torcida.</p>
+                </div>
+            </article>
+
+            <!-- ASIDE LATERAL -->
+            <aside class="noticiaAside">
+
+                <div class="asideCompartilhar">
+                    <h3>Compartilhe esta notícia</h3>
+                    <div class="shareIcons">
+                        <button class="shareBtn shareFb" title="Facebook"
+                            onclick="window.open('https://facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href))">
+                            <i class="bi bi-facebook"></i>
+                        </button>
+                        <button class="shareBtn shareTw" title="X / Twitter"
+                            onclick="window.open('https://twitter.com/intent/tweet?url='+encodeURIComponent(location.href))">
+                            <i class="bi bi-twitter-x"></i>
+                        </button>
+                        <button class="shareBtn shareWa" title="WhatsApp"
+                            onclick="window.open('https://wa.me/?text='+encodeURIComponent(location.href))">
+                            <i class="bi bi-whatsapp"></i>
+                        </button>
+                        <button class="shareBtn shareLink" title="Copiar link"
+                            onclick="navigator.clipboard.writeText(location.href).then(()=>alert('Link copiado!'))">
+                            <i class="bi bi-link-45deg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="asideLeiaTambem">
+                    <h3>Leia também</h3>
+
+                    <a href="#" class="leiaCard">
+                        <img src="" alt="">
+                        <div class="leiaInfo">
+                            <span class="leiaCat">Educação</span>
+                            <p class="leiaTitulo">Tirei a notícia que tava aqui 😜</p>
+                            <span class="leiaTempo">2h atrás</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="leiaCard">
+                        <img src="/img/Celular-com-carregamento-por-inducao.webp" alt="Carregamento indução">
+                        <div class="leiaInfo">
+                            <span class="leiaCat">Tecnologia</span>
+                            <p class="leiaTitulo">Carregamento por indução pode se tornar padrão em smartphones</p>
+                            <span class="leiaTempo">1h atrás</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="leiaCard">
+                        <img src="/img/insonia.webp" alt="Vacinação">
+                        <div class="leiaInfo">
+                            <span class="leiaCat">Saúde</span>
+                            <p class="leiaTitulo">Cardiologista revela que hábito comum pode ser a causa de insônia</p>
+                            <span class="leiaTempo">3h atrás</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="leiaCard">
+                        <img src="/img/messi_comemora_gol-scaled-aspect-ratio-512-320-3.webp" alt="ONU temperatura">
+                        <div class="leiaInfo">
+                            <span class="leiaCat">Esportes</span>
+                            <p class="leiaTitulo">Lionel Messi marca duas vezes contra a Áustria e se torna o maior artilheiro de todos os tempos da Copa.</p>
+                            <span class="leiaTempo">4h atrás</span>
+                        </div>
+                    </a>
+
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+
+    <footer class="rodape">
+        <h6> © 2026 NewsToday. Todos os direitos reservados. </h6>
+        <div class="sobreFooter">
+            <span>Sobre nós</span>
+            <span>Política de privacidade</span>
+            <span>Termos de uso</span>
+            <span>Anuncie</span>
+        </div>
+
+        <div class="redesFooter">
+            <i class="bi bi-facebook"></i>
+            <i class="bi bi-twitter-x"></i>
+            <i class="bi bi-instagram"></i>
+            <i class="bi bi-linkedin"></i>
+        </div>
+    </footer>
+    <script src="/js/script.js"></script>
+</body>
+
+</html>
