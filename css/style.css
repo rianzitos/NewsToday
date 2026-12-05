@@ -107,6 +107,7 @@ footer.fade-out {
     cursor: pointer;
     transition: 0.5s ease;
     width: 9%;
+    min-width: max-content;
     background-color: rgb(0, 106, 255);
     color: white;
     padding: 0.9%;
@@ -142,6 +143,39 @@ footer.fade-out {
     color: #394050
 }
 
+/* Barra de pesquisa funcional (input no lugar do texto fixo) */
+.barraPesquisa input {
+    flex: 1;
+    margin-left: 2%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.94rem;
+    color: #111827;
+    min-width: 0;
+}
+
+.barraPesquisa input::placeholder {
+    color: #394050;
+    font-weight: lighter;
+}
+
+.barraPesquisa button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    margin-right: 2%;
+}
+
+.barraPesquisa button .lupa {
+    margin-right: 0;
+}
+
+.barraPesquisa:focus-within {
+    box-shadow: 0 0 0 2px rgba(0, 106, 255, 0.35);
+}
+
 .lupa {
     font-size: 1.2rem;
     margin-right: 2%;
@@ -168,7 +202,9 @@ footer.fade-out {
 /*  Conteúdo  */
 
 main {
-    height: 160vh;
+    /* altura automática: a página cresce conforme as notícias cadastradas */
+    min-height: 60vh;
+    padding-bottom: 1.5rem;
     background-color: #f0f2f5;
     /* margin-top: 2%; */
 }
@@ -193,6 +229,9 @@ main {
 .containerAside {
     display: flex;
     height: 23.6vh;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
 
     border-top-left-radius: 20px;
     border-end-start-radius: 20px;
@@ -220,6 +259,16 @@ main {
     font-size: 1.4rem;
     width: 95%;
     margin-top: 3%;
+    /* títulos longos ficam com no máximo 3 linhas */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.containerAside:hover .infoAside h2 {
+    color: rgb(0, 106, 255);
 }
 
 .infoAside h3 {
@@ -276,16 +325,13 @@ main {
     /* importante para cortar o zoom */
 }
 
-.containerHero::before {
+/* Fundo do destaque: a imagem vem da notícia cadastrada (estilo inline no PHP) */
+.heroFundo {
     content: "";
     position: absolute;
     inset: 0;
 
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.4),
-            rgba(0, 0, 0, 0.7)),
-        url("../img/113366173-corinthians-dutch-forward-10-memphis-depay-celebrates-with-corinthians-forward-09-yuri.avif");
-
+    background-color: #1D4ED8;
     background-size: cover;
     background-position: center;
 
@@ -293,12 +339,17 @@ main {
     z-index: 0;
 }
 
+.heroVazio {
+    background: linear-gradient(135deg, rgb(0, 106, 255), #1D4ED8);
+    cursor: default;
+}
+
 .containerHero a {
     text-decoration: none;
     color: white;
 }
 
-.containerHero:hover::before {
+.containerHero:hover .heroFundo {
     transform: scale(1.08);
 }
 
@@ -377,6 +428,19 @@ main {
     background: #ffffff;
     border-radius: 10px;
     overflow: hidden;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cardDestaque:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(17, 24, 39, 0.08);
+}
+
+.cardDestaque:hover .cardTitulo {
+    color: rgb(0, 106, 255);
 }
 
 .cardDestaque img {
@@ -483,7 +547,8 @@ main {
     cursor: pointer;
 }
 
-.botoes button:hover {
+.botoes button:hover,
+.botoes button.ativo {
     transition: 0.5s ease;
     background-color: rgb(0, 106, 255);
     color: white;
@@ -524,7 +589,17 @@ main {
     min-width: 28px;
 }
 
+.lidoInfo {
+    text-decoration: none;
+    color: inherit;
+}
+
+.lidoInfo:hover h3 {
+    color: rgb(0, 106, 255);
+}
+
 .lidoInfo h3 {
+    transition: color 0.2s;
     font-size: 13px;
     font-weight: 600;
     color: #111827;
@@ -951,8 +1026,7 @@ main {
     }
 
     main {
-        height: 148vh;
-        overflow: hidden;
+        height: auto;
     }
 
     /*  Sob Header */
@@ -1647,5 +1721,281 @@ main {
     .sobreFooter {
         gap: 0.6rem;
         font-size: 0.72rem;
+    }
+}
+
+/* ==========================================================
+   PARTES DINÂMICAS (PHP) — mesmas cores e formas do site
+   ========================================================== */
+
+.sobHeaderLink {
+    color: white;
+    text-decoration: none;
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+}
+
+.sobHeader .redesHeader {
+    flex-shrink: 0;
+}
+
+.sobHeaderLink h5 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.redesFooter a {
+    color: inherit;
+}
+
+.sobHeaderLink:hover h5 {
+    text-decoration: underline;
+}
+
+.menu a.ativo {
+    color: rgb(0, 106, 255);
+}
+
+.sobreFooter a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.tituloNoticia h6 a {
+    text-decoration: none;
+}
+
+.tituloNoticia h6 a:hover span {
+    text-decoration: underline;
+}
+
+.titulo .atualizado {
+    color: #6B7280;
+    font-size: 0.85rem;
+}
+
+.descNoticia p + p {
+    margin-top: 1rem;
+}
+
+.descNoticia p {
+    line-height: 1.7;
+    color: #1f2937;
+}
+
+.visualizacoes {
+    margin-top: 1.5rem;
+    color: #6B7280;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* Aviso do formulário de newsletter */
+.bannerAviso {
+    font-weight: bold;
+}
+
+.bannerAviso.erro {
+    color: #fde68a !important;
+}
+
+/* Botão azul arredondado (mesmo estilo do botão Contato) */
+.botaoAzul {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: none;
+    border-radius: 40px;
+    background-color: rgb(0, 106, 255);
+    color: white;
+    padding: 0.7rem 1.4rem;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.botaoAzul:hover {
+    background-color: #1D4ED8;
+    transform: scale(1.04);
+}
+
+/* Mensagens de lista vazia / não encontrado */
+.listaVazia,
+.naoEncontrada {
+    grid-column: 1 / -1;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    color: #6B7280;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.listaVazia i,
+.naoEncontrada i {
+    font-size: 2.4rem;
+    color: #60A5FA;
+}
+
+.naoEncontrada {
+    max-width: 640px;
+    margin: 3rem auto;
+    border-radius: 20px;
+}
+
+.naoEncontrada h1 {
+    color: #111827;
+}
+
+/* ---------- Página de listagem (busca / categorias / mais lidas) ---------- */
+
+.listaPagina {
+    padding: 2rem 5.8rem 3rem;
+    background-color: #f0f2f5;
+}
+
+.listaTopo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.listaTopo h6 a {
+    text-decoration: none;
+}
+
+.listaTopo h6 span {
+    color: rgb(0, 106, 255);
+}
+
+.listaTopo h1 {
+    font-size: 2.2rem;
+    color: #111827;
+}
+
+.listaTotal {
+    color: #6B7280;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.buscaGrande {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 0.4rem 0.4rem 0.4rem 1.2rem;
+    max-width: 640px;
+    border: 1px solid #E5E7EB;
+}
+
+.buscaGrande:focus-within {
+    border-color: rgb(0, 106, 255);
+}
+
+.buscaGrande i {
+    color: #394050;
+    font-size: 1.1rem;
+}
+
+.buscaGrande input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    background: transparent;
+    min-width: 0;
+}
+
+.buscaGrande button {
+    border: none;
+    border-radius: 30px;
+    background: rgb(0, 106, 255);
+    color: white;
+    font-weight: bold;
+    padding: 0.6rem 1.3rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.buscaGrande button:hover {
+    background: #1D4ED8;
+}
+
+.listaPagina .botoes {
+    flex-wrap: wrap;
+    gap: 0.7rem;
+}
+
+.listaCards {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.paginacao {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.paginacao a {
+    min-width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #111827;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.paginacao a:hover,
+.paginacao a.ativo {
+    background: rgb(0, 106, 255);
+    color: white;
+}
+
+@media (max-width: 1024px) {
+    .listaPagina {
+        padding: 1.5rem 1rem 2rem;
+    }
+
+    .listaCards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .listaPagina .botoes {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .listaTopo h1 {
+        font-size: 1.5rem;
+    }
+
+    .listaCards {
+        grid-template-columns: 1fr;
+    }
+
+    .listaPagina .botoes {
+        flex-wrap: nowrap;
+    }
+
+    .butPesquisa {
+        display: flex;
     }
 }

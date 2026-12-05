@@ -1,0 +1,692 @@
+/* ==========================================================
+   PAINEL ADMIN — NewsToday
+   Usa a mesma paleta do site:
+   Azul principal rgb(0,106,255) | Azul escuro #1D4ED8 | Azul claro #60A5FA
+   Fundo #f0f2f5 | Bordas #E5E7EB | Texto secundário #6B7280 | Títulos #111827
+   ========================================================== */
+
+body.admin {
+    background-color: #f0f2f5;
+    color: #111827;
+}
+
+.admin .sobHeader h5 a {
+    color: white;
+    text-decoration: none;
+}
+
+.adminOla {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.adminHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    background: #ffffff;
+    padding: 0.9rem 5.8rem;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+/* a logo tem bastante margem transparente: object-fit recorta só a margem */
+.adminLogo {
+    width: 15rem;
+    height: 3.4rem;
+    object-fit: cover;
+    display: block;
+}
+
+.adminMenu {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.adminMenu a {
+    color: #111827;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.55rem 1rem;
+    border-radius: 20px;
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+.adminMenu a:hover {
+    color: rgb(0, 106, 255);
+}
+
+.adminMenu a.ativo {
+    background: rgb(0, 106, 255);
+    color: white;
+}
+
+.adminAcoes {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+/* ---------- Botões ---------- */
+
+.botaoClaro {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid #E5E7EB;
+    border-radius: 40px;
+    background-color: #ffffff;
+    color: #111827;
+    padding: 0.7rem 1.2rem;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+.botaoClaro:hover {
+    border-color: rgb(0, 106, 255);
+    color: rgb(0, 106, 255);
+}
+
+.botaoGrande {
+    width: 100%;
+    justify-content: center;
+    padding: 0.9rem;
+    font-size: 1rem;
+}
+
+.iconeBotao {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #E5E7EB;
+    background: #ffffff;
+    color: #374151;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: 0.2s ease;
+}
+
+.iconeBotao:hover {
+    background: rgb(0, 106, 255);
+    border-color: rgb(0, 106, 255);
+    color: white;
+}
+
+.iconeBotao.perigo:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+}
+
+/* ---------- Conteúdo ---------- */
+
+.adminMain {
+    padding: 2rem 5.8rem 3rem;
+    min-height: 70vh;
+    height: auto;
+}
+
+.adminTopo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.adminTopo h1 {
+    font-size: 2rem;
+}
+
+.adminTopo p {
+    color: #6B7280;
+    margin-top: 0.3rem;
+}
+
+.migalha {
+    margin-bottom: 0.4rem;
+    color: #6B7280;
+}
+
+.migalha a {
+    text-decoration: none;
+}
+
+.migalha span {
+    color: rgb(0, 106, 255);
+}
+
+.cartao {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.3rem;
+}
+
+.cartao h3 {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+/* Alertas */
+.alerta {
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.2rem;
+    font-weight: bold;
+    font-size: 0.92rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.alerta.ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.alerta.erro {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Estatísticas */
+.estatisticas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.estatistica {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+}
+
+.estatistica > i {
+    font-size: 1.4rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(0, 106, 255, 0.1);
+    color: rgb(0, 106, 255);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.estatistica strong {
+    display: block;
+    font-size: 1.5rem;
+}
+
+.estatistica strong.pequeno {
+    font-size: 0.88rem;
+    line-height: 1.3;
+}
+
+.estatistica span {
+    color: #6B7280;
+    font-size: 0.82rem;
+    font-weight: bold;
+}
+
+/* Filtros */
+.filtros {
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+}
+
+.filtros .campoIcone {
+    flex: 1;
+    min-width: 220px;
+}
+
+/* ---------- Campos de formulário ---------- */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1.1rem;
+}
+
+.campo > span {
+    font-weight: bold;
+    font-size: 0.88rem;
+}
+
+.campo input[type=text],
+.campo input[type=password],
+.campo textarea,
+.campo select,
+.filtros select,
+.campoIcone {
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    font-size: 0.95rem;
+    background: #F8FAFC;
+    color: #111827;
+    outline: none;
+    transition: 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.filtros select {
+    width: auto;
+}
+
+.campo textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus,
+.filtros select:focus,
+.campoIcone:focus-within {
+    border-color: rgb(0, 106, 255);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 106, 255, 0.12);
+}
+
+.campoIcone {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.campoIcone i {
+    color: #6B7280;
+}
+
+.campoIcone input {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none;
+    padding: 0 !important;
+    font-size: 0.95rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.comErro input,
+.comErro textarea,
+.comErro select {
+    border-color: #dc2626 !important;
+}
+
+.erroCampo {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.dica {
+    color: #6B7280;
+}
+
+.checkbox {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 0.4rem;
+}
+
+.checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: rgb(0, 106, 255);
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.checkbox small {
+    color: #6B7280;
+}
+
+/* ---------- Formulário de notícia ---------- */
+
+.formNoticia {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.formLateral {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.formBotoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.formEstreito {
+    max-width: 480px;
+}
+
+.previewImagem {
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #F8FAFC;
+    border: 2px dashed #E5E7EB;
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.previewImagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.previewImagem.temImagem {
+    border-style: solid;
+}
+
+.previewImagem.temImagem img {
+    display: block;
+}
+
+.previewImagem.temImagem .previewVazio {
+    display: none;
+}
+
+.previewVazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    color: #6B7280;
+    font-size: 0.85rem;
+}
+
+.previewVazio i {
+    font-size: 2rem;
+    color: #60A5FA;
+}
+
+.botaoArquivo {
+    justify-content: center;
+}
+
+.inputArquivo {
+    font-size: 0.85rem;
+    color: #6B7280;
+}
+
+/* Esconde o input de arquivo e usa o botão estilizado (o <label> abre o seletor) */
+.inputArquivo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* ---------- Tabela ---------- */
+
+.tabelaWrap {
+    overflow-x: auto !important;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.tabela th {
+    text-align: left;
+    color: #6B7280;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px solid #E5E7EB;
+    white-space: nowrap;
+}
+
+.tabela td {
+    padding: 0.8rem;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: middle;
+}
+
+.tabela tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela tbody tr:hover {
+    background: #F8FAFC;
+}
+
+.tabela .num {
+    text-align: right;
+    font-weight: bold;
+}
+
+.tabela .data {
+    color: #6B7280;
+    white-space: nowrap;
+}
+
+.acoesCol {
+    text-align: right !important;
+    width: 1%;
+}
+
+.acoes {
+    display: flex;
+    gap: 0.4rem;
+    justify-content: flex-end;
+}
+
+.tabelaNoticia {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    min-width: 280px;
+}
+
+.tabelaNoticia img {
+    width: 84px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+    background: #E5E7EB;
+}
+
+.tabelaNoticia strong {
+    display: block;
+    line-height: 1.35;
+}
+
+.tabelaNoticia small {
+    color: #6B7280;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.25rem;
+    flex-wrap: wrap;
+}
+
+.etiqueta {
+    background: rgba(0, 106, 255, 0.1);
+    color: rgb(0, 106, 255);
+    font-weight: bold;
+    font-size: 0.78rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.selo {
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: bold;
+    font-size: 0.72rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+}
+
+/* ---------- Login ---------- */
+
+.loginMain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+    min-height: 75vh;
+    height: auto;
+}
+
+.loginCard {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 2.5rem 2.2rem;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 12px 40px rgba(17, 24, 39, 0.06);
+}
+
+.loginLogo {
+    width: 17rem;
+    height: 3.8rem;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 1.5rem;
+}
+
+.loginCard h1 {
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.loginSub {
+    color: #6B7280;
+    text-align: center;
+    margin: 0.4rem 0 1.6rem;
+    font-size: 0.92rem;
+}
+
+.paginaLogin .rodape h6 {
+    margin-left: 5%;
+}
+
+/* ==========================================================
+   RESPONSIVIDADE — PAINEL
+   ========================================================== */
+
+@media (max-width: 1024px) {
+    .adminHeader {
+        padding: 0.9rem 1rem;
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .adminMenu {
+        order: 3;
+        width: 100%;
+    }
+
+    .adminMain {
+        padding: 1.5rem 1rem 2rem;
+    }
+
+    .estatisticas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .formNoticia {
+        grid-template-columns: 1fr;
+    }
+
+    .admin .rodape h6 {
+        width: auto;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .adminLogo {
+        width: 8.5rem;
+        height: 2rem;
+    }
+
+    .adminMenu {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+    }
+
+    .adminMenu a {
+        font-size: 0.85rem;
+        padding: 0.5rem 0.8rem;
+        flex-shrink: 0;
+    }
+
+    .adminOla {
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }
+
+    .admin .sobHeader h5 {
+        font-size: 0.75rem;
+        width: auto;
+    }
+
+    .adminAcoes .botaoClaro,
+    .adminAcoes .botaoAzul {
+        padding: 0.55rem 0.9rem;
+        font-size: 0.82rem;
+    }
+
+    .adminTopo h1 {
+        font-size: 1.5rem;
+    }
+
+    .estatisticas {
+        grid-template-columns: 1fr;
+    }
+
+    .tabela .data,
+    .tabela th:nth-child(3) {
+        display: none;
+    }
+
+    .loginCard {
+        padding: 2rem 1.4rem;
+    }
+}
