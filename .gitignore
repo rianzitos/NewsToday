@@ -15,3 +15,11 @@ img/celular-com-carregamento-por-inducao.webp
 img/aniversario_corinthians_v2.png
 img/113366173-corinthians-dutch-forward-10-memphis-depay-celebrates-with-corinthians-forward-09-yuri.avif
 img/19junho26-treino-14.avif
+
+# Imagens enviadas pelo painel admin
+uploads/*
+!uploads/.gitkeep
+!uploads/.htaccess
+
+# Banco SQLite local (quando DB_DRIVER = 'sqlite')
+database/*.sqlite

@@ -1,0 +1,2 @@
+# Arquivos internos do PHP não devem ser acessados diretamente
+Require all denied

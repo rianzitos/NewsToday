@@ -9,6 +9,16 @@ window.addEventListener("DOMContentLoaded", () => {
   transitionEls().forEach(el => el.classList.add("fade-in"));
 });
 
+// Ao voltar pelo botão "voltar" do navegador, mostra a página de novo
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) {
+    transitionEls().forEach(el => {
+      el.classList.remove("fade-out");
+      el.classList.add("fade-in");
+    });
+  }
+});
+
 // Fade-out ao clicar em links internos
 document.addEventListener("click", (e) => {
   const link = e.target.closest("a");
@@ -17,13 +27,14 @@ document.addEventListener("click", (e) => {
 
   const href = link.getAttribute("href");
 
-  // Ignora links externos, âncoras (#) e sem href
+  // Ignora links externos, âncoras (#), sem href, nova aba e Ctrl/Cmd+clique
   if (
     !href ||
     href.startsWith("#") ||
     href.startsWith("http") ||
     href.startsWith("mailto") ||
-    link.target === "_blank"
+    link.target === "_blank" ||
+    e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0
   ) return;
 
   e.preventDefault();
