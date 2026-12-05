@@ -32,8 +32,11 @@ body.admin {
     border-bottom: 1px solid #E5E7EB;
 }
 
+/* a logo tem bastante margem transparente: object-fit recorta só a margem */
 .adminLogo {
-    width: 12rem;
+    width: 15rem;
+    height: 3.4rem;
+    object-fit: cover;
     display: block;
 }
 
@@ -580,7 +583,9 @@ body.admin {
 }
 
 .loginLogo {
-    width: 13rem;
+    width: 17rem;
+    height: 3.8rem;
+    object-fit: cover;
     display: block;
     margin: 0 auto 1.5rem;
 }
@@ -637,7 +642,8 @@ body.admin {
 
 @media (max-width: 768px) {
     .adminLogo {
-        width: 9rem;
+        width: 8.5rem;
+        height: 2rem;
     }
 
     .adminMenu {
